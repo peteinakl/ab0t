@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs
+nohup.out
+*.log
+
+# Environment
+.env
+.env.local
+
+# Playwright
+.playwright-mcp/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (if added later)
+node_modules/
+dist/

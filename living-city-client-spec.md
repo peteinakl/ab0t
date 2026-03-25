@@ -89,18 +89,22 @@ Anonymous is sufficient for a working client. Token persists in `sessionStorage`
 living-city-client/
 ├── index.html              # Single entry point
 ├── style.css               # UI styling
-├── src/
-│   ├── main.js             # Bootstrap, game loop, module wiring
-│   ├── protocol.js         # WebSocket connection, binary encode/decode, message dispatch
-│   ├── world.js            # Fetch and cache world/building/floor data from REST API
-│   ├── entities.js         # Entity registry, interpolation, spawn/despawn handling
-│   ├── player.js           # Local player: input handling, movement physics, position broadcast
-│   ├── renderer.js         # Three.js scene, camera, lighting, building geometry, entity meshes
-│   ├── indoor.js           # Building interior rendering, floor navigation, room transitions
-│   ├── chat.js             # Chat input/output, bubble rendering, message history
-│   ├── hud.js              # HUD overlays: minimap, status, prompts, notifications
-│   └── audio.js            # Ambient soundscape, footsteps (optional, can defer)
+└── src/
+    ├── main.js             # Bootstrap, game loop, bot↔manual mode switching  ✅
+    ├── protocol.js         # WebSocket connection, binary encode/decode, message dispatch  ✅
+    ├── world.js            # Fetch and cache world/building/floor data from REST API  ✅
+    ├── entities.js         # Entity registry, interpolation, spawn/despawn handling  ✅
+    ├── player.js           # Local player: WASD, mouse look, collision, position broadcast  ✅
+    ├── bot.js              # Autonomous roam/inside behaviour, hardcoded chat  ✅
+    ├── renderer.js         # Three.js scene, camera, lighting, building geometry, entity meshes  ✅
+    ├── chat.js             # Chat input/output, bubble rendering, message history  ✅
+    ├── hud.js              # Connection status, player count, mode indicator  ✅
+    ├── auth.js             # Named account auth (gremlin-peter)  ✅
+    ├── indoor.js           # Building interior rendering, floor navigation  ⬜ not started
+    └── audio.js            # Ambient soundscape, footsteps  ⬜ not started
 ```
+
+**Note:** `bot.js` was added alongside `player.js` to run the Gremlin agent. `main.js` supports runtime switching between the two via pointer lock — click canvas for manual control, Escape to release back to bot.
 
 ### 3.2 Data Flow
 
@@ -140,7 +144,7 @@ living-city-client/
 
 ## 4. Implementation Plan
 
-### Phase 1 — Connect & Move (core loop)
+### Phase 1 — Connect & Move (core loop) ✅ Complete
 
 **Goal:** You can open the page, see the city, walk around, and see other entities moving.
 
@@ -153,7 +157,7 @@ living-city-client/
 
 **Deliverable:** Walk around the city, see 16 NPC agents moving, see building geometry.
 
-### Phase 2 — Chat & Social
+### Phase 2 — Chat & Social ✅ Complete
 
 **Goal:** Talk to agents and other players.
 
@@ -161,6 +165,17 @@ living-city-client/
 8. **hud.js** — Connection status, player count, current position, building proximity prompt ("Press E to enter").
 
 **Deliverable:** Full real-time chat with AI agents and players. HUD showing world state.
+
+### Phase 2b — Bot & Manual Control Toggle ✅ Complete
+
+**Goal:** Run the Gremlin agent autonomously by default; let a human take over by clicking the canvas.
+
+- `bot.js` — autonomous roam/inside/chat state machine
+- `player.js` — WASD + mouse look + keyboard controls (Tab, E, Enter)
+- `main.js` — pointer lock drives mode switch; position synced on handoff
+- HUD shows `[BOT]` / `[MANUAL]` indicator
+
+**Deliverable:** Bot wanders by default. Click to take control with full keyboard/mouse. Escape returns to bot.
 
 ### Phase 3 — Buildings & Interiors
 
